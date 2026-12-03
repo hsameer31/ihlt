@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+nltk
+spacy>=3.7
+jupyter

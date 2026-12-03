@@ -1,0 +1,8 @@
+.ipynb_checkpoints/
+__pycache__/
+*.tgz
+train/
+test-gold/
+trial/
+task6-submissions/
+.DS_Store
