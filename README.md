@@ -22,11 +22,11 @@ jupyter notebook sts-SamirHamada-ShayaArya.ipynb
 
 ## Approaches
 
-| Approach | Features | Pearson (ALL) | Rank among the 86 official runs |
+| Approach | Features | Pearson (ALL) | Rank of 90 (89 official runs plus ours) |
 |---|---|---|---|
-| Lexical | word, lemma, n-gram and character overlap; numbers; named entities; WordNet alignment | 0.756 | 10th |
-| Syntactic only | PoS-tag n-grams, dependency labels and structure (no words) | 0.368 | 81st |
-| Lexical + syntactic | everything above plus lexicalised dependency triples | 0.768 | 8th |
+| Lexical | word, lemma, n-gram and character overlap; numbers; named entities; WordNet alignment | 0.756 | 11th |
+| Syntactic only | PoS-tag n-grams, dependency labels and structure (no words) | 0.367 | 83rd |
+| Lexical + syntactic | everything above plus lexicalised dependency triples | 0.768 | 9th |
 | **Final: domain-specific** | same features, one Random Forest per known domain | **0.797** | **5th** |
 
 Official baseline: 0.311. Threshold for full marks on results (10th participant): 0.7562.
