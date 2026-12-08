@@ -12,9 +12,15 @@
 \usepackage{array}
 \usefonttheme{professionalfonts}
 
-\setsansfont{Helvetica Neue}[BoldFont={Helvetica Neue Bold}, ItalicFont={Helvetica Neue Italic}]
-\newfontface\mediumfont{Helvetica Neue Medium}
-\newfontface\lightfont{Helvetica Neue Light}
+\IfFontExistsTF{Helvetica Neue}{%
+  \setsansfont{Helvetica Neue}[BoldFont={Helvetica Neue Bold}, ItalicFont={Helvetica Neue Italic}]
+  \newfontface\mediumfont{Helvetica Neue Medium}
+  \newfontface\lightfont{Helvetica Neue Light}
+}{% fallback when Helvetica Neue is not installed (e.g. Linux, Overleaf)
+  \setsansfont{TeX Gyre Heros}
+  \newfontface\mediumfont{TeX Gyre Heros}
+  \newfontface\lightfont{TeX Gyre Heros}
+}
 
 % Palette: near-black ink, three greys, one accent.
 \definecolor{ink}{HTML}{141414}
@@ -47,10 +53,10 @@
   \vspace*{0.4cm}}
 
 \newcommand{\slabel}[2]{#1\hspace{8pt}\textcolor{mid}{#2}}
-\newcommand{\sm}{\fontsize{7.5}{10}\selectfont}
+\newcommand{\sm}{\fontsize{8.5}{11.5}\selectfont}
 \newcommand{\xs}{\fontsize{7}{9}\selectfont}
 \newcommand{\body}{\fontsize{8.5}{11.5}\selectfont}
-\newcommand{\fn}[1]{{\fontsize{6.5}{8.5}\selectfont\color{mid}#1}}
+\newcommand{\fn}[1]{{\fontsize{7}{9}\selectfont\color{mid}#1}}
 \newcommand{\kicker}[1]{{\fontsize{6.5}{8}\selectfont\addfontfeatures{LetterSpace=12}\color{mid}#1}}
 \newcommand{\hl}[1]{\textcolor{accent}{\mediumfont #1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -101,16 +107,16 @@
   \begin{columns}[T,onlytextwidth]
     \column{0.40\textwidth}
       \kicker{EXAMPLES FROM THE TEST SET}\par\vspace{0.15cm}
-      \sm
+      {\fontsize{7.5}{10}\selectfont
       \begin{tabular}{@{}L{0.84\linewidth}@{\hspace{0.2cm}}r@{}}
         \toprule
         A man with a hard hat is dancing.\newline A man wearing a hard hat is dancing. & \hl{5.0}\\
         \midrule
         Last year he was wanted for murder.\newline Last year it was sought to murder. & \hl{4.0}\\
         \bottomrule
-      \end{tabular}\par\vspace{0.3cm}
-      \xs 5 means the same meaning and 0 means different topics.\par\vspace{0.12cm}
-      Systems are scored by Pearson correlation with the gold scores. ALL pools the five test sets into one correlation and is the official ranking metric.\par
+      \end{tabular}}\par\vspace{0.3cm}
+      \sm 5 = same meaning, 0 = different topics.\par\vspace{0.12cm}
+      Metric: \hl{Pearson} with the gold scores. ALL (all test pairs pooled) is the official ranking.\par
     \column{0.54\textwidth}
       \kicker{DATA}\par\vspace{0.15cm}
       \xs
@@ -127,8 +133,7 @@
         Total & & 2{,}234 & 3{,}108 & \\
         \bottomrule
       \end{tabular}\par\vspace{0.25cm}
-      \fn{Mean gold is measured on the test pairs. The two surprise sets have no training data.\par
-      Project rules: only the task data may be used, and no pre-trained word or sentence embeddings.}
+      \fn{Surprise sets have no training data. Rules: task data only, no pre-trained embeddings.}
   \end{columns}
 \end{frame}
 
@@ -156,17 +161,16 @@
   \begin{columns}[T,onlytextwidth]
     \column{0.30\textwidth}
       \kicker{LEXICAL}\par{\fontsize{6.5}{8}\selectfont\color{faint}37 features\par}\vspace{0.12cm}
-      \sm Words, content words, lemmas, word bigrams, character 2, 3 and 4-grams, numbers, named entities and length.\par\vspace{0.15cm}
-      WordNet alignment matches each content word to its closest word in the other sentence (path, Wu-Palmer and Lin).
+      \sm Words, lemmas, bigrams, character n-grams, numbers, entities, length.\par\vspace{0.15cm}
+      WordNet alignment: each word matched to its closest word in the other sentence.
     \column{0.30\textwidth}
       \kicker{SYNTACTIC ONLY}\par{\fontsize{6.5}{8}\selectfont\color{faint}32 features\par}\vspace{0.12cm}
-      \sm PoS 1, 2 and 3-grams, Penn tag bigrams, dependency labels and (relation, head PoS, child PoS) triples.\par\vspace{0.15cm}
-      Root PoS, tree depth and PoS proportions.\par\vspace{0.15cm}
+      \sm PoS n-grams, dependency labels and triples, tree depth.\par\vspace{0.15cm}
       \hl{No word is ever compared.}
     \column{0.30\textwidth}
       \kicker{LEXICALISED SYNTAX}\par{\fontsize{6.5}{8}\selectfont\color{faint}9 features\par}\vspace{0.12cm}
-      \sm (head lemma, relation, child lemma) triples, subject and object lemmas, and the root lemma.\par\vspace{0.15cm}
-      They capture who did what to whom. Used only in the combination.
+      \sm (head, relation, child) lemma triples: who did what to whom.\par\vspace{0.15cm}
+      Used only in the combination.
   \end{columns}
 \end{frame}
 
@@ -192,13 +196,13 @@
   \begin{columns}[T,onlytextwidth]
     \column{0.30\textwidth}
       \kicker{LEXICAL}\par\vspace{0.1cm}
-      \sm WordNet alignment alone reaches 0.649 ALL with no training. All 37 features reach 0.756.
+      \sm WordNet alone: 0.649 with no training.
     \column{0.30\textwidth}
       \kicker{SYNTAX}\par\vspace{0.1cm}
-      \sm Structure adds +0.013 ALL, mostly on MSRpar and OnWN. Lexicalised triples add +0.0003.
+      \sm Adds +0.013 ALL, mostly MSRpar and OnWN.
     \column{0.30\textwidth}
       \kicker{REGRESSORS}\par\vspace{0.1cm}
-      \sm Random Forest and gradient boosting are within 0.002 ALL. SVR is weaker on SMTeuroparl.
+      \sm RF and gradient boosting tie; SVR is weaker.
   \end{columns}
 \end{frame}
 
@@ -218,8 +222,8 @@
         \fn{\color{accent}DET} & \fn{\color{accent}NOUN} & \fn{\color{accent}AUX} & \fn{\color{accent}VERB} & \fn{\color{accent}DET} & \fn{\color{accent}NOUN}\\
       \end{tabular}}\par\vspace{0.35cm}
       \sm
-      Both sentences have the same PoS sequence and the same dependency tree, so every syntactic feature rates them as identical. A human would score them close to 0.\par\vspace{0.15cm}
-      The reverse also happens. Paraphrases often change structure through passives and nominalisations.\par\vspace{0.15cm}
+      Same tags, same tree: syntax calls them identical. A human scores them near 0.\par\vspace{0.15cm}
+      And paraphrases often change structure (passives).\par\vspace{0.15cm}
       \fn{Illustrative pair in the style of MSRvid.}
     \column{0.42\textwidth}
       \kicker{SYNTAX-ONLY RANDOM FOREST, PEARSON}\par\vspace{0.3cm}
@@ -242,7 +246,7 @@
         }
         \draw[ink, line width=0.4pt] (0,0.3) -- (0,-2.95);
       \end{tikzpicture}\par\vspace{0.25cm}
-      \fn{0.367 ALL is rank 83 of 90. What remains partly reflects sentence length and sentence type.}
+      \fn{0.367 ALL, rank 83 of 90.}
   \end{columns}
 \end{frame}
 
@@ -278,8 +282,8 @@
       \end{tikzpicture}
     \column{0.30\textwidth}
       \sm
-      Three WordNet features matter more than the 32 structural ones.\par\vspace{0.2cm}
-      Word and lemma overlap is strong alone (0.686) but almost redundant once character n-grams and WordNet are present.
+      3 WordNet features matter more than 32 structural ones.\par\vspace{0.2cm}
+      Word overlap is strong alone but redundant with the rest.
   \end{columns}
 \end{frame}
 
@@ -294,10 +298,9 @@
       \input{fig-importance.tex}
     \column{0.30\textwidth}
       \sm
-      Character bigram cosine (0.328) and WordNet path alignment (0.249) add up to 0.58 of the total.\par\vspace{0.2cm}
-      By group: lexical \hl{84\%}, syntactic 14\%, lexicalised syntax 2\%.\par\vspace{0.2cm}
-      Sentence length ranks third, probably because it separates short captions from long news sentences.\par\vspace{0.2cm}
-      Impurity importance favours features with many distinct values, so the ablation is the more reliable measure.
+      Top two features: \hl{58\%} of the total.\par\vspace{0.2cm}
+      By group: lexical \hl{84\%}, syntactic 14\%, lexicalised 2\%.\par\vspace{0.2cm}
+      \fn{Impurity importance is biased; the ablation is more reliable.}
   \end{columns}
 \end{frame}
 
@@ -321,7 +324,7 @@
           \node[anchor=north, text=faint] at (\v,-1.82) {\v};
       \end{tikzpicture}\par\vspace{0.3cm}
       \sm
-      ALL pools every test pair into one correlation. A high score needs each pair to sit at the right level for its domain.
+      Each domain uses a different part of the scale.
     \column{0.50\textwidth}
       \kicker{GLOBAL MODEL VS ONE MODEL PER DOMAIN}\par\vspace{0.15cm}
       \xs
@@ -339,7 +342,7 @@
         \bottomrule
       \end{tabular}\par\vspace{0.3cm}
       \sm
-      Correlation inside each dataset barely moves. The gain on ALL comes from calibration across domains. SMTeuroparl pays for it, probably because its training scores are packed between 4 and 5.
+      Within-dataset ranking barely moves. The gain is \hl{calibration across domains}.
   \end{columns}
 \end{frame}
 
@@ -383,8 +386,8 @@
         \bottomrule
       \end{tabular}\par\vspace{0.3cm}
       \sm
-      Only two UKP runs and two TakeLab runs score higher (0.812 to 0.824). Both teams used external corpora such as Wikipedia for ESA and LSA, which this project does not allow.\par\vspace{0.15cm}
-      By Mean, the combined model (0.681) is above every official run, whose best is 0.677.
+      Only UKP and TakeLab score higher, using external corpora (Wikipedia) not allowed here.\par\vspace{0.15cm}
+      By Mean, ours (0.681) beats every official run (best 0.677).
   \end{columns}
 \end{frame}
 
@@ -397,11 +400,11 @@
   \hspace*{0.3cm}\input{fig-scatter.tex}\par\vspace{0.35cm}
   \begin{columns}[T,onlytextwidth]
     \column{0.30\textwidth}
-      \sm Average score, ours vs human: OnWN 3.12 vs 3.87, SMTnews 3.64 vs 4.33.
+      \sm Surprise sets: ours 3.1--3.6 vs human 3.9--4.3.
     \column{0.30\textwidth}
-      \sm SMTeuroparl human scores sit almost all between 4 and 5, so small errors weigh a lot.
+      \sm SMTeuroparl: all scores 4--5, so small errors weigh a lot.
     \column{0.30\textwidth}
-      \sm The OnWN band near 0 is definitions with no shared words that humans rate as similar.
+      \sm OnWN band near 0: definitions with no shared words.
   \end{columns}
 \end{frame}
 
@@ -424,7 +427,7 @@
         head of a country\newline the chief executive of a republic. & 4.50 & \hl{0.24}\\
         \bottomrule
       \end{tabular}\par\vspace{0.15cm}
-      \fn{SMTnews and OnWN. The two sides share almost no words, and WordNet alignment does not bridge the gap.}
+      \fn{SMTnews and OnWN: almost no shared words.}
     \column{0.47\textwidth}
       \kicker{SCORED TOO HIGH}\par\vspace{0.05cm}
       \sm Shared words, different events.\par\vspace{0.12cm}
@@ -438,7 +441,7 @@
         The man cut up an onion.\newline A man is dancing. & 0.60 & \hl{2.85}\\
         \bottomrule
       \end{tabular}\par\vspace{0.15cm}
-      \fn{MSRvid. Overlap measures ignore which role a shared word plays. The model also compresses its range: the 1{,}272 pairs with gold above 4 get 3.97 on average.}
+      \fn{MSRvid: overlap ignores which role a shared word plays.}
   \end{columns}
 \end{frame}
 
@@ -452,17 +455,17 @@
       \kicker{FINDINGS}\par\vspace{0.15cm}
       \sm
       \begin{itemize}\setlength{\itemsep}{0.15cm}
-        \item WordNet alignment and character n-grams are the most useful lexical views. Lexical features alone reach rank 11.
-        \item Syntax without words is weak (0.367 ALL). It only helps as a complement to lexical features.
-        \item One model per domain lifts ALL from 0.768 to 0.797 by calibrating score scales, not by ranking pairs better within a dataset.
-        \item The final system ranks 5th of 90 with only the task data and no embeddings.
+        \item WordNet and character n-grams are the most useful views.
+        \item Syntax alone is weak (0.367); it only helps as a complement.
+        \item Per-domain models: 0.768 $\to$ 0.797 by calibrating scales.
+        \item \hl{5th of 90} with task data only and no embeddings.
       \end{itemize}
     \column{0.42\textwidth}
       \kicker{LIMITS AND NEXT STEPS}\par\vspace{0.15cm}
       \sm
-      Paraphrases with no shared words remain the main weakness. Better word sense disambiguation would target them.\par\vspace{0.2cm}
-      Pairs that share words but describe different events need to know who did what. Semantic role labelling is the natural next step.\par\vspace{0.2cm}
-      The surprise sets use the global model. Matching them to the closest training domain could extend the per-domain gain.
+      Paraphrases without shared words $\to$ better word sense disambiguation.\par\vspace{0.2cm}
+      Shared words, different events $\to$ semantic role labelling.\par\vspace{0.2cm}
+      Surprise sets $\to$ map to the closest training domain.
   \end{columns}
 \end{frame}
 
