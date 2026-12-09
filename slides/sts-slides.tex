@@ -51,7 +51,7 @@
 
 \setbeamertemplate{footline}{%
   \hbox to \paperwidth{\hspace*{1.1cm}\fontsize{6}{7}\selectfont\color{faint}%
-    Semantic Textual Similarity\hspace{10pt}Hamada and Arya\hfill
+    \hfill
     \insertframenumber\,/\,\inserttotalframenumber\hspace*{1.1cm}}%
   \vspace*{0.4cm}}
 
@@ -464,8 +464,8 @@
       \begin{itemize}\setlength{\itemsep}{0.15cm}
         \item WordNet and character n-grams are the most useful views.
         \item Syntax alone is weak (0.367); it only helps as a complement.
-        \item Per-domain models: 0.768 $\to$ 0.797 by calibrating scales.
-        \item \hl{5th of 90} with task data only and no embeddings.
+        \item Per-domain models raise ALL by calibrating score scales.
+        \item Built with the task data only and no embeddings.
       \end{itemize}
     \column{0.42\textwidth}
       \kicker{LIMITS AND NEXT STEPS}\par\vspace{0.15cm}
