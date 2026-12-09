@@ -29,11 +29,14 @@
 \definecolor{rule}{HTML}{D9D9D9}
 \definecolor{bar}{HTML}{C4C4C4}
 \definecolor{accent}{HTML}{1D4E89}
+\definecolor{deep}{HTML}{0F2A4A}
+\definecolor{onDeep}{HTML}{B9C8DD}
 
 \setbeamercolor{normal text}{fg=ink,bg=white}
 \setbeamercolor{structure}{fg=ink}
 \setbeamersize{text margin left=1.1cm, text margin right=1.1cm}
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{{\color{accent}\rule{\paperwidth}{3pt}}}
 \setbeamertemplate{itemize items}{\raisebox{0.25ex}{\color{accent}\rule{0.7ex}{0.7ex}}}
 \setlength{\leftmargini}{1.1em}
 \hyphenpenalty=10000
@@ -74,7 +77,11 @@
 
 % ---------------------------------------------------------------- 1. Title
 {\setbeamertemplate{footline}{}
+\setbeamercolor{background canvas}{bg=deep}
+\setbeamercolor{normal text}{fg=white}
+\colorlet{mid}{onDeep}\colorlet{rule}{onDeep}\colorlet{accent}{white}\colorlet{ink}{white}
 \begin{frame}[plain]
+  \color{white}
   \vspace*{1.35cm}
   \kicker{SEMEVAL 2012\hspace{8pt}TASK 6}\par
   \vspace{0.4cm}
@@ -468,5 +475,27 @@
       Surprise sets $\to$ map to the closest training domain.
   \end{columns}
 \end{frame}
+
+% ---------------------------------------------------------------- Closing
+{\setbeamertemplate{footline}{}
+\setbeamercolor{background canvas}{bg=deep}
+\setbeamercolor{normal text}{fg=white}
+\colorlet{mid}{onDeep}\colorlet{rule}{onDeep}
+\begin{frame}[plain]
+  \color{white}
+  \vspace*{1.9cm}
+  \kicker{SEMANTIC TEXTUAL SIMILARITY}\par
+  \vspace{0.4cm}
+  {\fontsize{30}{33}\selectfont\mediumfont Thank you\par}
+  \vspace{0.25cm}
+  {\fontsize{13}{16}\selectfont\color{onDeep}Questions?\par}
+  \vspace{1.1cm}
+  {\color{rule}\rule{4.2cm}{0.4pt}}\par
+  \vspace{0.3cm}
+  {\fontsize{9}{11}\selectfont Samir Hamada and Shaya Arya\par}
+  \vspace{0.15cm}
+  {\fontsize{7}{9.5}\selectfont\color{onDeep}Final system: 0.797 Pearson (ALL), rank 5 of 90 runs\par}
+\end{frame}
+}
 
 \end{document}
