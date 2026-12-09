@@ -374,8 +374,15 @@
           \node[anchor=north, text=faint] at ({(\r-1)*0.087+0.029},-0.015) {\r};
         \node[anchor=north, text=mid] at (3.9,-0.075) {official rank};
       \end{tikzpicture}\par\vspace{0.1cm}
-      \fn{The dark bar is the official baseline, 0.311 at rank 87.}
+      \fn{The dark bar is the official baseline, 0.311 at rank 87.}\par
+      \vspace{0.15cm}
+      {\sm Only UKP and TakeLab score higher, both using external corpora.\par}
     \column{0.32\textwidth}
+      \kicker{FINAL SYSTEM}\par\vspace{0.05cm}
+      {\fontsize{30}{32}\selectfont\lightfont\color{accent}0.797\par}
+      \vspace{0.05cm}
+      {\sm Pearson on ALL, \hl{rank 5 of 90}\par}
+      \vspace{0.35cm}
       \kicker{OUR SYSTEMS}\par\vspace{0.15cm}
       \xs
       \begin{tabular}{@{}l r r@{}}
@@ -387,10 +394,7 @@
         Lexical & 0.756 & 11\\
         Syntax only & 0.367 & 83\\
         \bottomrule
-      \end{tabular}\par\vspace{0.3cm}
-      \sm
-      Only UKP and TakeLab score higher, using external corpora (Wikipedia) not allowed here.\par\vspace{0.15cm}
-      By Mean, ours (0.681) beats every official run (best 0.677).
+      \end{tabular}
   \end{columns}
 \end{frame}
 
