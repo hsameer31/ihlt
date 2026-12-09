@@ -264,7 +264,7 @@
       \begin{tikzpicture}[x=1cm, y=1cm]
         \node[anchor=west, text=mid] at (0,0.42) {Feature family};
         \node[anchor=east, text=mid] at (4.1,0.42) {Features};
-        \node[anchor=east, text=mid] at (5.1,0.42) {Alone};
+        \node[anchor=south east, text=mid, align=right, inner sep=1pt] at (5.15,0.26) {Used\\[-1pt]alone};
         \node[anchor=west, text=mid] at (5.5,0.42) {Drop in ALL when removed};
         \draw[rule, line width=0.4pt] (0,0.2) -- (8.8,0.2);
         \foreach \n/\k/\a/\d/\c [count=\i] in {
@@ -404,7 +404,7 @@
   \framesubtitle{\slabel{09}{PREDICTED VS HUMAN SCORE}}
   \vspace{0.3cm}
   \kicker{FINAL SYSTEM, ONE DOT PER TEST PAIR. DASHED LINE: BOTH SCORES EQUAL}\par\vspace{0.4cm}
-  \hspace*{0.3cm}\input{fig-scatter.tex}\par\vspace{0.35cm}
+  \resizebox{\textwidth}{!}{\fontsize{8.5}{10}\selectfont\input{fig-scatter.tex}}\par\vspace{0.35cm}
   \begin{columns}[T,onlytextwidth]
     \column{0.30\textwidth}
       \sm Surprise sets: ours 3.1--3.6 vs human 3.9--4.3.
@@ -424,8 +424,8 @@
     \column{0.47\textwidth}
       \kicker{SCORED TOO LOW}\par\vspace{0.05cm}
       \sm Same meaning, few shared words.\par\vspace{0.12cm}
-      \xs
-      \begin{tabular}{@{}L{0.72\linewidth} r r@{}}
+      \fontsize{7.8}{10.3}\selectfont
+      \begin{tabular}{@{}L{0.76\linewidth} r r@{}}
         \toprule
         Pair & Gold & Ours\\
         \midrule
@@ -438,8 +438,8 @@
     \column{0.47\textwidth}
       \kicker{SCORED TOO HIGH}\par\vspace{0.05cm}
       \sm Shared words, different events.\par\vspace{0.12cm}
-      \xs
-      \begin{tabular}{@{}L{0.72\linewidth} r r@{}}
+      \fontsize{7.8}{10.3}\selectfont
+      \begin{tabular}{@{}L{0.76\linewidth} r r@{}}
         \toprule
         Pair & Gold & Ours\\
         \midrule
@@ -454,7 +454,7 @@
 
 % ---------------------------------------------------------------- 11. Conclusions
 \begin{frame}
-  \frametitle{Lexical features do most of the work; domains do the rest}
+  \frametitle{Lexical features do most work; per-domain models do the rest}
   \framesubtitle{\slabel{11}{CONCLUSIONS}}
   \vspace{0.3cm}
   \begin{columns}[T,onlytextwidth]
