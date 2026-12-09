@@ -98,17 +98,13 @@
       {\fontsize{7}{9.5}\selectfont\color{mid}Introduction to Human Language Technologies\par
        Master in Artificial Intelligence, UPC\par December 2026\par}
     \column{0.5\textwidth}
-      \raggedleft
-      {\fontsize{34}{36}\selectfont\lightfont\color{accent}0.797\par}
-      \vspace{0.12cm}
-      {\fontsize{7}{9}\selectfont\color{mid}Pearson on ALL test pairs\par rank 5 of 90 runs\par}
   \end{columns}
 \end{frame}
 }
 
 % ---------------------------------------------------------------- 2. Task
 \begin{frame}
-  \frametitle{The task is to score how close two sentences are in meaning, from 0 to 5}
+  \frametitle{Score how close two sentences are in meaning, from 0 to 5}
   \framesubtitle{\slabel{01}{TASK AND DATA}}
   \vspace{0.3cm}
   \begin{columns}[T,onlytextwidth]
@@ -146,7 +142,7 @@
 
 % ---------------------------------------------------------------- 3. Method
 \begin{frame}
-  \frametitle{Each feature compares two views of the sentence pair with a set measure}
+  \frametitle{Each feature compares two views of the pair with a set measure}
   \framesubtitle{\slabel{02}{METHOD}}
   \vspace{0.35cm}
   \begin{tikzpicture}[x=1cm, y=1cm]
@@ -183,7 +179,7 @@
 
 % ---------------------------------------------------------------- 5. Dimensions
 \begin{frame}
-  \frametitle{Lexical features carry the signal, and syntax adds a small gain on top}
+  \frametitle{Lexical features carry the signal; syntax adds a little}
   \framesubtitle{\slabel{03}{LEXICAL, SYNTACTIC, COMBINED}}
   \vspace{0.3cm}
   \kicker{RANDOM FOREST TRAINED ON ALL THREE DOMAINS, PEARSON PER TEST SET}\par\vspace{0.15cm}
@@ -259,7 +255,7 @@
 
 % ---------------------------------------------------------------- 7. Ablation
 \begin{frame}
-  \frametitle{WordNet alignment is the family the model can least afford to lose}
+  \frametitle{WordNet alignment is the family the model needs most}
   \framesubtitle{\slabel{05}{ABLATION}}
   \vspace{0.3cm}
   \kicker{GLOBAL RANDOM FOREST ON ALL 78 FEATURES, ALL = 0.768}\par\vspace{0.3cm}
@@ -313,7 +309,7 @@
 
 % ---------------------------------------------------------------- 8. Domain models
 \begin{frame}
-  \frametitle{One model per domain raises ALL by putting each domain on its own scale}
+  \frametitle{One model per domain puts each domain on its own scale}
   \framesubtitle{\slabel{07}{EXTRA COMPONENT}}
   \vspace{0.3cm}
   \begin{columns}[T,onlytextwidth]
@@ -400,7 +396,7 @@
 
 % ---------------------------------------------------------------- Predicted vs human
 \begin{frame}
-  \frametitle{The model scores both surprise sets about 0.7 points too low}
+  \frametitle{Both surprise sets are scored about 0.7 points too low}
   \framesubtitle{\slabel{09}{PREDICTED VS HUMAN SCORE}}
   \vspace{0.3cm}
   \kicker{FINAL SYSTEM, ONE DOT PER TEST PAIR. DASHED LINE: BOTH SCORES EQUAL}\par\vspace{0.4cm}
@@ -417,7 +413,7 @@
 
 % ---------------------------------------------------------------- 10. Errors
 \begin{frame}
-  \frametitle{The largest errors are meaning without overlap, and overlap without meaning}
+  \frametitle{Errors: meaning without overlap, overlap without meaning}
   \framesubtitle{\slabel{10}{ERROR ANALYSIS}}
   \vspace{0.3cm}
   \begin{columns}[T,onlytextwidth]
@@ -454,7 +450,7 @@
 
 % ---------------------------------------------------------------- 11. Conclusions
 \begin{frame}
-  \frametitle{Lexical similarity does most of the work, and per-domain training does the rest}
+  \frametitle{Lexical features do most of the work; domains do the rest}
   \framesubtitle{\slabel{11}{CONCLUSIONS}}
   \vspace{0.3cm}
   \begin{columns}[T,onlytextwidth]
